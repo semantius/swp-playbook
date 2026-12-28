@@ -20,7 +20,7 @@ import { spawnSync } from "node:child_process";
 
 const MODULE_NAME = "Strategic Workforce Planning";
 const MODULE_SLUG = "swp";
-const KEY_ENTITIES: string[] = ["Employee","Department","Job Role","Location","Planned Hire","Demand Forecast","Workforce Plan","Headcount Snapshot","Labor Cost Rate","Headcount Request","Workforce Budget","Position","Scenario Assumption","Workforce Scenario","Expected Departure","Headcount Approval","Workforce Gap","Attrition Assumption","Supply Forecast","Critical Role Assessment","Workforce Action","Department Submission","Planning Cycle"];
+const KEY_ENTITIES: string[] = ["Demand Forecasts","Workforce Plans","Departments","Job Roles","Employees","Workforce Gaps","Workforce Actions","Labor Cost Rates","Headcount Requests","Scenarios","Planned Hires","Positions","Locations","Strategic Goals","Supply Forecasts","Critical Role Assessments","Plan Reviews","Headcount Budgets","Attrition Rates","Department Plans","Approval Steps","Job Role Skills","Skills"];
 
 type Module = { id: number; module_name: string; module_slug: string };
 type Entity = {

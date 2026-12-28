@@ -3,11 +3,12 @@ name: swp-playbook
 description: >-
   Build a free Strategic Workforce Planning (SWP) module on Semantius. Use for
   requests to build an SWP, headcount planning, workforce forecasting or
-  hiring plan system, in any wording. Typical entities: Employee, Department,
-  Job Role, Location, Planned Hire, Demand Forecast, Workforce Plan, Headcount
-  Snapshot, Labor Cost Rate, Headcount Request, Workforce Budget, Position.
-  Agent-first system of record: entities, relationships, roles, permissions,
-  rules and business logic, from a data model driven by metadata.
+  hiring plan system, in any wording. Typical entities: Demand Forecasts,
+  Workforce Plans, Departments, Job Roles, Employees, Workforce Gaps,
+  Workforce Actions, Labor Cost Rates, Headcount Requests, Scenarios, Planned
+  Hires, Positions, Locations, Strategic Goals, Supply Forecasts. Agent-first
+  system of record: entities, relationships, roles, permissions, rules and
+  business logic, from a data model driven by metadata.
 ---
 
 # SWP Playbook
@@ -27,43 +28,44 @@ against the user's instance.
 
 **Core:**
 
-- Current workforce. Entities: Employee, Department, Job Role, Location.
-  Enums: Employment Type.
-- Hiring plan. Entities: Planned Hire, Department, Job Role, Location.
-  Enums: Employment Type.
-- Workforce demand planning. Entities: Demand Forecast, Workforce Plan,
-  Department, Job Role, Location. Enums: Job Family.
+- Workforce demand forecasting. Entities: Demand Forecasts, Workforce Plans,
+  Departments, Job Roles. Enums: Job Family, Job Level.
+- Current workforce baseline. Entities: Employees, Departments, Job Roles.
+  Enums: Employment Type, Job Family, Job Level.
+- Workforce gaps. Entities: Workforce Gaps, Demand Forecasts, Departments,
+  Job Roles. Enums: Gap Cause.
+- Workforce actions. Entities: Workforce Actions, Workforce Gaps. Enums:
+  Action Type.
 
 **Common:**
 
-- Headcount tracking against plan. Entities: Headcount Snapshot, Demand
-  Forecast, Department, Job Role.
-- Workforce cost planning. Entities: Labor Cost Rate, Demand Forecast, Job
-  Role, Location. Enums: Job Level.
-- Headcount requests. Entities: Headcount Request, Department, Job Role.
+- Labor cost planning. Entities: Labor Cost Rates, Demand Forecasts, Job
+  Roles.
+- Headcount requests. Entities: Headcount Requests, Departments, Job Roles.
   Enums: Employment Type, Request Reason.
-- Workforce budgets. Entities: Workforce Budget, Demand Forecast,
-  Department, Labor Cost Rate.
-- Position planning. Entities: Position, Department, Employee, Job Role,
-  Location. Enums: Employment Type.
+- Scenario planning. Entities: Scenarios, Demand Forecasts, Workforce Plans.
+- Hiring plans. Entities: Planned Hires, Departments, Job Roles.
+- Position planning. Entities: Positions, Departments, Employees, Job Roles,
+  Locations. Enums: Employment Type.
+- Strategic goals. Entities: Strategic Goals, Demand Forecasts.
+- Workforce supply forecasting. Entities: Supply Forecasts, Departments,
+  Employees, Job Roles.
 
 **Also available:**
 
-- Scenario planning. Entities: Scenario Assumption, Workforce Scenario,
-  Demand Forecast, Workforce Plan.
-- Expected departures. Entities: Expected Departure, Employee. Enums:
-  Departure Reason.
-- Multi-step headcount approval. Entities: Headcount Approval, Headcount
-  Request. Enums: Request Reason.
-- Workforce gap analysis. Entities: Workforce Gap, Demand Forecast,
-  Department, Job Role.
-- Workforce supply forecast. Entities: Attrition Assumption, Supply
-  Forecast, Department, Employee, Job Role.
-- Critical roles. Entities: Critical Role Assessment, Job Role.
-- Workforce action planning. Entities: Workforce Action, Workforce Gap.
-  Enums: Action Type.
-- Planning cycles and submissions. Entities: Department Submission, Planning
-  Cycle, Demand Forecast, Department, Workforce Plan.
+- Critical roles. Entities: Critical Role Assessments, Job Roles.
+- Plan reviews. Entities: Plan Reviews, Workforce Plans.
+- Headcount budgets. Entities: Headcount Budgets, Demand Forecasts,
+  Departments, Labor Cost Rates.
+- Attrition rates. Entities: Attrition Rates, Departments, Job Roles. Enums:
+  Attrition Type.
+- Department plan contributions. Entities: Department Plans, Demand
+  Forecasts, Departments, Workforce Plans.
+- Multi-step approvals. Entities: Approval Steps, Headcount Requests,
+  Workforce Plans.
+- Skill requirements. Entities: Job Role Skills, Skills, Job Roles. Enums:
+  Proficiency Level, Skill Category.
+- Planning by location. Entities: Locations, Demand Forecasts.
 
 **On request:**
 
@@ -72,40 +74,46 @@ the user that they exist. Show the whole list when the user wants to see it.
 When the user asks for one, in the initial request or later, build it with
 these entities as the starting point. Reuse the ones the module already has.
 
-- Succession planning. Entities: Employee, Job Role, Successor.
-- Business goal alignment. Entities: Business Goal, Demand Forecast,
-  Workforce Plan.
-- Contingent workforce planning. Entities: Contingent Worker, Department,
-  Job Role, Vendor.
-- Driver-based demand planning. Entities: Business Driver, Demand
-  Forecast, Driver Forecast, Job Role, Staffing Ratio.
-- Plan approval. Entities: Plan Approval, Workforce Plan.
-- Plan reviews. Entities: Plan Review, Workforce Plan.
-- Reusable approval routes. Entities: Approval Route, Approval Route Step,
-  Headcount Approval, Headcount Request.
-- Workforce targets. Entities: Target Measurement, Workforce Target.
-- Planned internal moves. Entities: Department, Employee, Job Role,
-  Planned Move.
-- Employee skills inventory. Entities: Employee, Employee Skill, Skill.
-- Position budgets. Entities: Position, Position Budget.
-- Reorganization planning. Entities: Department, Employee, Position,
-  Reorganization, Reorganization Change.
-- Skill needs by job role. Entities: Job Role, Role Skill Requirement,
-  Skill.
-- Budgets by cost center. Entities: Cost Center, Department, Workforce
-  Budget.
-- Demand from projects. Entities: Demand Forecast, Job Role, Project,
-  Project Headcount Need.
-- Labor market research. Entities: Job Role, Labor Market Benchmark,
-  Location.
-- Workforce risks. Entities: Workforce Risk.
-- Automation impact planning. Entities: Automation Assessment, Job Role.
-- Workforce needs by goal. Entities: Business Goal, Demand Forecast,
-  Workforce Need, Workforce Plan.
-- Workforce reduction planning. Entities: Department, Employee, Layoff
-  Notice, Location, Reduction Selection, Workforce Reduction.
-- Work activity analysis. Entities: Job Role, Role Activity, Work
-  Activity.
+- Driver-based forecasting. Entities: Business Drivers, Demand Forecasts,
+  Driver Values, Job Roles, Staffing Ratios.
+- Expected departures. Entities: Employees, Expected Departures.
+- Planning assumptions. Entities: Planning Assumptions.
+- Workforce risks. Entities: Workforce Risks.
+- Succession plans. Entities: Employees, Job Roles, Succession Candidates.
+- Contingent workers. Entities: Contingent Workers, Departments, Job
+  Roles.
+- Employee skills. Entities: Employee Skills, Employees, Skills.
+- Internal moves. Entities: Departments, Employees, Internal Moves, Job
+  Roles.
+- Planned workforce changes. Entities: Departments, Employees, Job Roles,
+  Planned Workforce Changes.
+- Reorganization planning. Entities: Departments, Job Roles, Position
+  Changes, Positions, Reorganizations.
+- Labor market data. Entities: Job Roles, Labor Market Benchmarks,
+  Locations.
+- Planning team. Entities: Plan Team Members.
+- Reusable approval chains. Entities: Approval Chain Steps, Approval
+  Chains, Approval Steps, Headcount Requests.
+- Workforce reductions. Entities: Affected Employees, Employees,
+  Locations, Workforce Reductions.
+- Automation assessments. Entities: Automation Assessments, Demand
+  Forecasts, Job Roles.
+- Employee allocations. Entities: Employee Allocations, Employees,
+  Projects.
+- Future skill needs. Entities: Skill Forecasts, Skills.
+- Hiring limits. Entities: Departments, Hiring Limits, Job Roles.
+- Project-based demand. Entities: Job Roles, Project Staffing Needs,
+  Projects.
+- Activity analysis. Entities: Activities, Job Activities, Job Roles.
+- Position openings. Entities: Position Openings, Positions.
+- Goal workforce impacts. Entities: Goal Workforce Impacts, Job Roles,
+  Strategic Goals.
+- Headcount targets. Entities: Departments, Headcount Targets, Job Roles,
+  Workforce Plans.
+- Layoff notices. Entities: Affected Employees, Employees, Layoff Notices,
+  Workforce Reductions.
+- Planning cycles with shared deadlines. Entities: Department Plans,
+  Departments, Planning Cycles, Workforce Plans.
 
 **Related domains:**
 
@@ -114,27 +122,60 @@ with the entities it shares with this playbook. A shared entity may already
 exist on the instance, also under another name: look for it first and link
 to it.
 
-- Recruiting (Department, Employee, Job Role, Location, Position, Skill,
-  Vendor)
-- Core HR (Cost Center, Department, Employee, Job Role, Location,
-  Position)
-- Financial Planning and Budgeting (Business Goal, Cost Center,
-  Department, Position, Project, Vendor)
-- Learning and Development (Department, Employee, Job Role, Skill)
-- Talent and Succession Management (Business Goal, Employee, Job Role,
-  Skill)
-- Compensation Management (Department, Employee, Job Role, Location,
-  Position)
-- Workforce Scheduling (Employee, Location)
-- Performance Management (Business Goal, Employee, Skill)
+- Core HR (Departments, Employees, Job Roles, Locations, Positions,
+  Skills)
+- Recruiting (Departments, Employees, Job Roles, Locations, Positions,
+  Skills)
+- Financial planning and budgeting (Departments, Positions, Projects,
+  Strategic Goals)
+- Compensation management (Employees, Job Roles, Positions)
+- Learning management (Departments, Employees, Job Roles, Skills)
+- Succession and talent management (Skills)
+- Shift scheduling (Employees, Locations)
+- Performance management (Employees, Skills, Strategic Goals)
 
-Similar products: ChartHop, Orgvue, Workday Adaptive Planning, Visier, eQ8,
-Agentnoon, Dayforce Strategic Workforce Planning, HiBob, Anaplan, TeamOhana.
+Similar products: ChartHop, Orgvue, Workday Adaptive Planning, TeamOhana,
+Dayforce Strategic Workforce Planning, HiBob, Visier, Agentnoon, eQ8.
 
 **Notes (modeling facts the build applies):**
 
-- Critical Role Assessment holds how much the job role matters in its rating
-  field.
+- Workforce Action records the date a layoff notice is due and the date it
+  was given (layoff notice law).
+
+**Implementation notes (not part of the build):**
+
+What systems of this kind can do with these entities beyond keeping their
+records, such as exchanging data with another system, the most used first.
+The module works without it, with records entered by hand. A note belongs to
+all the entities it names: when one of them is not built, because the user
+left out its feature or the entity, the note is dropped too. Set none of it
+up during the build, and do not ask about it. Step 5 writes it down for the
+user.
+
+- Employee data sync from the HR system (Departments, Employees, Job
+  Roles): Bring current employees, roles and departments in from the HR
+  system on a schedule.
+- Approved headcount to the recruiting system (Headcount Requests,
+  Positions): Open a job in the recruiting system when headcount is approved
+  and bring the hire back.
+- Headcount cost exchange with the finance system (Headcount Budgets,
+  Labor Cost Rates): Exchange planned workforce cost and budgets with the
+  finance or accounting system.
+- Approved changes back to the HR system (Positions): Write approved
+  positions and position changes back to the HR system.
+- Visual org chart modeling (Position Changes, Positions,
+  Reorganizations): Move people and positions by drag and drop in an org
+  chart to design a future structure.
+- Attrition prediction (Attrition Rates, Employees): Calculate expected
+  turnover from past exits with a statistical model.
+- AI suggestions for the plan (Planned Hires, Workforce Actions, Workforce
+  Gaps): Have an AI model propose hires or actions that close a gap and rank
+  them by effect.
+- Labor market data feed (Labor Market Benchmarks): Load talent supply and
+  pay figures from an outside data provider.
+- Matching jobs to standard roles (Employees, Job Roles, Positions):
+  Suggest with AI which standard job role each position or employee belongs
+  to.
 
 Requirements, checked first in step 1. Nothing is built before
 they are met. Anything missing is offered together, not one
@@ -208,19 +249,18 @@ up front.
    Then ask upfront: "We recommend a short questionnaire first, so the setup
    fits your company. Or we can implement the common setup now." In the same
    message, tell the user what else is possible: "On request we can also add
-   Succession planning, Business goal alignment, Contingent workforce
-   planning, Driver-based demand planning, Plan approval and 16 more. Just
-   ask if you want to see the full list." This is information, not a
-   question.
+   Driver-based forecasting, Expected departures, Planning assumptions,
+   Workforce risks, Succession plans and 20 more. Just ask if you want to
+   see the full list." This is information, not a question.
 
    If the user chooses the common setup, or gives no preference, include the
-   core features and the common features (Headcount tracking against plan,
-   Workforce cost planning, Headcount requests, Workforce budgets, Position
-   planning), and apply any feature choices already named in the request.
-   Also available features (Scenario planning, Expected departures,
-   Multi-step headcount approval, Workforce gap analysis, Workforce supply
-   forecast, Critical roles, Workforce action planning, Planning cycles and
-   submissions) are included only when the request or questionnaire chooses
+   core features and the common features (Labor cost planning, Headcount
+   requests, Scenario planning, Hiring plans, Position planning, Strategic
+   goals, Workforce supply forecasting), and apply any feature choices
+   already named in the request. Also available features (Critical roles,
+   Plan reviews, Headcount budgets, Attrition rates, Department plan
+   contributions, Multi-step approvals, Skill requirements, Planning by
+   location) are included only when the request or questionnaire chooses
    them.
 
    If the user chooses the questionnaire, ask which features to include, in
@@ -256,3 +296,20 @@ up front.
    are the headline result and must always be shown. Never omit
    them, paraphrase them, or partially restate them. Never skip
    the verification run that produces them.
+
+   Before that response, write `swp-automations-requirements.md` with the
+   implementation notes whose entities are all in the module now, in the
+   folder you work in, or hand it to the user as a file when there is none.
+   Leave out every note with an entity that was not built. For each one:
+   what has to happen, the entities it works with, how the work is done by
+   hand until then, and what is to be decided (the tool, the connection, how
+   often). Set nothing up and ask nothing. When no note is left, write no
+   file.
+
+   After the counts, tell the user in one sentence where the file is and
+   that the module works without it.
+
+   The user can have any of them set up later, in a separate session, or
+   connect it with a tool such as Zapier. When you are asked to, pick the
+   most direct way the other tool supports: a webhook if it can send its
+   changes, otherwise a schedule for the agent, otherwise a file import.

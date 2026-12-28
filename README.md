@@ -1,10 +1,10 @@
 # SWP Playbook
 
 Free Strategic Workforce Planning (SWP) playbook skill: give it to Meta
-Muse, Grok Bot or Claude Code and your agent builds it for you: Employee,
-Department, Job Role, Location, and more.
+Muse, Grok Bot or Claude Code and your agent builds it for you: Demand
+Forecasts, Workforce Plans, Departments, Job Roles, and more.
 
-Plan the workforce you will need years ahead: target headcount, skills,
+Plan the workforce you will need years ahead: target headcount, job roles,
 locations, and cost, modeled against every what-if. Your agent builds it as
 a module on
 [Semantius](https://www.semantius.com), the agent-first operational
@@ -15,18 +15,19 @@ records, rules and permissions are yours.
 ## What you get
 
 A working Strategic Workforce Planning module. The common setup includes
-Current workforce, Hiring plan, Workforce demand planning, Headcount
-tracking against plan, Workforce cost planning, Headcount requests,
-Workforce budgets, Position planning.
+Workforce demand forecasting, Current workforce baseline, Workforce gaps,
+Workforce actions, Labor cost planning, Headcount requests, Scenario
+planning, Hiring plans, Position planning, Strategic goals, Workforce supply
+forecasting.
 
-Common setup entities: Employee, Department, Job Role, Location, Planned
-Hire, Demand Forecast, Workforce Plan, Headcount Snapshot, Labor Cost Rate,
-Headcount Request, Workforce Budget, Position.
+Common setup entities: Demand Forecasts, Workforce Plans, Departments, Job
+Roles, Employees, Workforce Gaps, Workforce Actions, Labor Cost Rates,
+Headcount Requests, Scenarios, Planned Hires, Positions, Locations,
+Strategic Goals, Supply Forecasts.
 
-Also available in the questionnaire: Scenario planning, Expected departures,
-Multi-step headcount approval, Workforce gap analysis, Workforce supply
-forecast, Critical roles, Workforce action planning, Planning cycles and
-submissions.
+Also available in the questionnaire: Critical roles, Plan reviews, Headcount
+budgets, Attrition rates, Department plan contributions, Multi-step
+approvals, Skill requirements, Planning by location.
 
 We recommend a short questionnaire first, so the setup fits your
 company. Or your agent can implement the common setup. If a module
